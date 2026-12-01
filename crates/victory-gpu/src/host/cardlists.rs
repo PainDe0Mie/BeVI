@@ -176,7 +176,7 @@ pub(super) fn line(frames: f64) {
     let ms = |ticks: u64| ticks as f64 / c.ticks_per_ms / frames;
     let total: u64 = sums.values().map(|s| s.0).sum();
     let mut by: Vec<(Arc<str>, (u64, u64))> = sums.into_iter().collect();
-    by.sort_by(|a, b| b.1.0.cmp(&a.1.0));
+    by.sort_by_key(|a| std::cmp::Reverse(a.1.0));
     let mut text = String::new();
     for (name, (ticks, n)) in by.iter().take(30) {
         text.push_str(&format!("\n  {:6.2} ms {:5.1} lists  {name}", ms(*ticks), *n as f64 / frames));

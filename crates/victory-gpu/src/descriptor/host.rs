@@ -4083,7 +4083,7 @@ pub(crate) fn refresh_constant_mirrors() {
     {
         static GONE: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
         let gone = GONE.fetch_add(gone, std::sync::atomic::Ordering::Relaxed) + gone;
-        if round % 2000 == 0 {
+        if round.is_multiple_of(2000) {
             let live = m.made.iter().flatten().count();
             tracing::info!(live, gone, fresh = m.fresh.len(), chunks = m.chunks.len(), "constant buffer copies");
         }

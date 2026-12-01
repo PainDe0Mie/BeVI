@@ -722,7 +722,7 @@ fn log_memory_map() {
     let mut files: HashMap<String, [u64; 3]> = HashMap::new();
     let mut asked: Vec<[usize; 2]> = Vec::with_capacity(4096);
     let mut keys: Vec<(String, u64)> = Vec::with_capacity(4096);
-    let mut ask = |asked: &mut Vec<[usize; 2]>, keys: &mut Vec<(String, u64)>, files: &mut HashMap<String, [u64; 3]>| {
+    let ask = |asked: &mut Vec<[usize; 2]>, keys: &mut Vec<(String, u64)>, files: &mut HashMap<String, [u64; 3]>| {
         use windows_sys::Win32::System::ProcessStatus::K32QueryWorkingSetEx;
         use windows_sys::Win32::System::Threading::GetCurrentProcess;
         // SAFETY: our own process; `asked` holds that many entries of two
@@ -1318,11 +1318,11 @@ pub(crate) fn log(frames: f64) {
     );
     tracing::info!(
         "waits for the write trackers' locks per frame, all threads (number, time): {}",
-        crate::watch::lock_waits(frames as f64)
+        crate::watch::lock_waits(frames)
     );
     tracing::info!(
         "the guards' lock held per frame, where it was taken (number, time): {}",
-        crate::watch::lock_holds(frames as f64)
+        crate::watch::lock_holds(frames)
     );
     let [copies, blocks, opened, stores, unknown, full, stayed, copied_same, records] =
         [0, 1, 2, 3, 4, 5, 6, 7, 8].map(|n| crate::titlewrite::DONE[n].load(std::sync::atomic::Ordering::Relaxed));
